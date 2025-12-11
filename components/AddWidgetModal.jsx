@@ -1,7 +1,7 @@
 import React from 'react'
 import { useForm } from 'react-hook-form';
 import useStore from '@/stores/Dashboardstore';
-import { X, Sparkles } from 'lucide-react';
+import { X} from 'lucide-react';
 
 function addWidgetModal({ openModal, setOpenModal }) {
     const { register, handleSubmit, formState: { errors } } = useForm();

@@ -1,8 +1,10 @@
+
 import { create } from "zustand";
 import { persist } from "zustand/middleware"
 
-
 const useStore = create(
+
+   
     persist(
         (set, get) => ({
             widgets: [],
@@ -15,7 +17,7 @@ const useStore = create(
         }),
 
         {
-            name: "widget-storage", // key in localStorage
+            name: "widget-storage", 
             getStorage: () => localStorage,
         }
     )

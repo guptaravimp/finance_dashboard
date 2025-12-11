@@ -15,7 +15,7 @@ export default function StockTable({ symbol, apiUrl }) {
         if (!daily) return;
 
         const formatted = Object.keys(daily)
-          .sort((a, b) => new Date(b) - new Date(a)) // latest first
+          .sort((a, b) => new Date(b) - new Date(a)) 
           .map((date) => ({
             date,
             open: daily[date]["1. open"],
@@ -117,7 +117,7 @@ export default function StockTable({ symbol, apiUrl }) {
         </table>
       </div>
 
-      {/* Pagination */}
+      
       <div className="flex justify-between items-center mt-4 pt-4 border-t border-gray-200 dark:border-gray-800">
         <button
           className={`px-4 py-2 rounded-lg font-medium text-sm transition-all duration-200 ${

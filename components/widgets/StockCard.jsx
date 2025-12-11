@@ -51,7 +51,7 @@ export default function StockCard({ symbol, apiUrl }) {
   const changePercent = ((change / open) * 100).toFixed(2);
   const isPositive = change >= 0;
 
-  // Format date
+
   const formattedDate = new Date(latest.date).toLocaleDateString('en-US', {
     weekday: 'long',
     year: 'numeric',
@@ -60,48 +60,48 @@ export default function StockCard({ symbol, apiUrl }) {
   });
 
   return (
-    <div className="rounded-2xl shadow-lg border border-gray-200 dark:border-gray-800 w-full h-full p-8 bg-gradient-to-br from-white to-gray-50 dark:from-black dark:to-gray-900 flex flex-col">
-      {/* Header */}
+    <div className={`rounded-2xl shadow-lg border border-gray-200 dark:border-gray-800 w-full h-full p-8 ${mode==='dark'?"bg-gradient-to-br from-white to-gray-50 dark:from-black":""} dark:to-gray-900 flex flex-col`}>
+   
       <div className="mb-6">
-        <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">{symbol}</h2>
-        <p className="text-sm text-gray-500 dark:text-gray-400">{formattedDate}</p>
+        <h2 className="text-2xl font-bold  mb-2">{symbol}</h2>
+        <p className="text-sm ">{formattedDate}</p>
       </div>
 
-      {/* Price Highlight */}
-      <div className="mb-6 p-4 rounded-xl bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 border border-blue-100 dark:border-blue-900/30">
+     
+      <div className="mb-6 p-4 rounded-xl  border border-blue-100 dark:border-blue-900/30">
         <div className="flex items-baseline justify-between mb-2">
-          <span className="text-sm font-medium text-gray-600 dark:text-gray-400">Closing Price</span>
+          <span className="text-sm font-medium ">Closing Price</span>
           <span className={`text-lg font-semibold px-2 py-1 rounded ${
             isPositive 
-              ? 'text-green-700 dark:text-green-400 bg-green-100 dark:bg-green-900/30' 
-              : 'text-red-700 dark:text-red-400 bg-red-100 dark:bg-red-900/30'
+              ? 'text-green-700 dark:text-green-400 ' 
+              : 'text-red-700 dark:text-red-400 '
           }`}>
             {isPositive ? '+' : ''}{changePercent}%
           </span>
         </div>
-        <div className="text-3xl font-bold text-gray-900 dark:text-white">${close.toFixed(2)}</div>
+        <div className="text-3xl font-bold ">${close.toFixed(2)}</div>
       </div>
 
-      {/* Stats Grid */}
+    
       <div className="grid grid-cols-2 gap-4 flex-1">
-        <div className="p-4 rounded-xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 shadow-sm hover:shadow-md transition-shadow">
+        <div className={`p-4 rounded-xl  ${mode==='dark'?"bg-gray-900":""} border border-gray-100 dark:border-gray-800 shadow-sm hover:shadow-md transition-shadow`}>
           <div className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-1">Open</div>
-          <div className="text-xl font-bold text-gray-900 dark:text-white">${open.toFixed(2)}</div>
+          <div className="text-xl font-bold ">${open.toFixed(2)}</div>
         </div>
 
-        <div className="p-4 rounded-xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 shadow-sm hover:shadow-md transition-shadow">
+        <div className={`p-4 rounded-xl  ${mode==='dark'?"bg-gray-900":""} border border-gray-100 dark:border-gray-800 shadow-sm hover:shadow-md transition-shadow`}>
           <div className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-1">High</div>
           <div className="text-xl font-bold text-green-600 dark:text-green-400">${high.toFixed(2)}</div>
         </div>
 
-        <div className="p-4 rounded-xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 shadow-sm hover:shadow-md transition-shadow">
+        <div className={`p-4 rounded-xl  ${mode==='dark'?"bg-gray-900":""} border border-gray-100 dark:border-gray-800 shadow-sm hover:shadow-md transition-shadow`}>
           <div className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-1">Low</div>
           <div className="text-xl font-bold text-red-600 dark:text-red-400">${low.toFixed(2)}</div>
         </div>
 
-        <div className="p-4 rounded-xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 shadow-sm hover:shadow-md transition-shadow">
+        <div className={`p-4 rounded-xl  ${mode==='dark'?"bg-gray-900":""} border border-gray-100 dark:border-gray-800 shadow-sm hover:shadow-md transition-shadow`}>
           <div className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-1">Volume</div>
-          <div className="text-lg font-bold text-gray-900 dark:text-white">{volume}</div>
+          <div className="text-lg font-bold ">{volume}</div>
         </div>
       </div>
     </div>
